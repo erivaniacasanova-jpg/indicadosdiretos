@@ -1,0 +1,6 @@
+{
+  "name": "Verificação de Indicados",
+  "description": "Plataforma corporativa para consulta e verificação de indicações diretas e valores a receber.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
