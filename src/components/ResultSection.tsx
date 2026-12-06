@@ -18,30 +18,19 @@ export function ResultSection({ result, onReset }: ResultSectionProps) {
       aria-label="Resultado da verificação"
       className="mt-8 border-t border-slate-200 pt-7"
     >
-      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-        <div className="flex items-start gap-2.5">
-          <CheckCircle2
-            className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
-            aria-hidden="true"
-          />
-          <div>
-            <h2 className="text-base font-semibold text-slate-900">
-              {result.leadMessage || 'Consulta concluída com sucesso'}
-            </h2>
-            <p className="mt-0.5 text-xs text-slate-500">
-              Dados retornados em tempo real para a senha informada
-            </p>
-          </div>
+      <div className="flex items-start gap-2.5">
+        <CheckCircle2
+          className="mt-0.5 h-5 w-5 shrink-0 text-emerald-700"
+          aria-hidden="true"
+        />
+        <div>
+          <h2 className="text-base font-semibold text-slate-900">
+            {result.leadMessage || 'Consulta concluída com sucesso'}
+          </h2>
+          <p className="mt-0.5 text-xs text-slate-500">
+            Dados retornados em tempo real para a senha informada
+          </p>
         </div>
-
-        <button
-          type="button"
-          onClick={onReset}
-          className="inline-flex min-h-[40px] shrink-0 items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-4 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 whitespace-nowrap cursor-pointer"
-        >
-          <RotateCcw className="h-4 w-4" aria-hidden="true" />
-          Nova consulta
-        </button>
       </div>
 
       {hasMetrics && (
@@ -57,7 +46,7 @@ export function ResultSection({ result, onReset }: ResultSectionProps) {
               <p className="text-xs font-medium text-slate-500">
                 Total de indicados diretos
               </p>
-              <p className="mt-1.5 font-mono text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
+              <p className="mt-1.5 text-2xl font-semibold tracking-tight text-slate-900 tabular-nums">
                 {result.totalIndicados}
               </p>
             </div>
@@ -68,7 +57,7 @@ export function ResultSection({ result, onReset }: ResultSectionProps) {
               <p className="text-xs font-medium text-slate-500">
                 Valor total a receber
               </p>
-              <p className="mt-1.5 font-mono text-2xl font-semibold tracking-tight text-emerald-700 tabular-nums">
+              <p className="mt-1.5 text-2xl font-semibold tracking-tight text-emerald-700 tabular-nums">
                 {result.valorTotal}
               </p>
             </div>
@@ -85,7 +74,7 @@ export function ResultSection({ result, onReset }: ResultSectionProps) {
             <span aria-hidden="true" className="text-slate-300">
               ·
             </span>
-            <span className="font-mono text-xs text-slate-500 tabular-nums">
+            <span className="text-xs font-medium text-slate-500 tabular-nums">
               {result.indicados.length}{' '}
               {result.indicados.length === 1 ? 'nome' : 'nomes'}
             </span>
@@ -104,7 +93,7 @@ export function ResultSection({ result, onReset }: ResultSectionProps) {
                     result.indicados.length > 1 ? 'sm:odd:border-r' : ''
                   }`}
                 >
-                  <span className="w-6 shrink-0 font-mono text-xs font-medium text-slate-400 tabular-nums">
+                  <span className="w-6 shrink-0 text-xs font-medium text-slate-400 tabular-nums">
                     {String(index + 1).padStart(2, '0')}
                   </span>
                   <span className="font-medium text-slate-800 break-words">
@@ -150,6 +139,17 @@ export function ResultSection({ result, onReset }: ResultSectionProps) {
           </p>
         </div>
       )}
+
+      <div className="mt-6 flex justify-end">
+        <button
+          type="button"
+          onClick={onReset}
+          className="inline-flex min-h-[42px] w-full items-center justify-center gap-2 rounded-lg border border-slate-300 bg-white px-5 py-2 text-sm font-medium text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-700 sm:w-auto whitespace-nowrap shrink-0 cursor-pointer"
+        >
+          <RotateCcw className="h-4 w-4" aria-hidden="true" />
+          Nova consulta
+        </button>
+      </div>
     </motion.section>
   );
 }
